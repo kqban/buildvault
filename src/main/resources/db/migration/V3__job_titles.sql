@@ -1,0 +1,1 @@
+ALTER TABLE app_user ADD COLUMN job_title VARCHAR(80) NOT NULL DEFAULT '';

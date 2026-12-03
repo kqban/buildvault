@@ -1,0 +1,12 @@
+.git/
+.github/
+.gradle/
+.kotlin/
+.idea/
+build/
+data/
+examples/
+*.iml
+*.log
+*.txt
+.env

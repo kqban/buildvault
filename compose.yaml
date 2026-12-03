@@ -41,4 +41,3 @@ services:
       - "127.0.0.1:51849:5432"
 volumes:
   db_data:
-
