@@ -4,15 +4,23 @@
 
 ## Запуск
 
-Понадобится запущенный Docker Desktop. Откройте папку проекта в PowerShell и выполните:
+Для запуска нужны Git и Docker Desktop. Запустите Docker Desktop, откройте PowerShell в папке, куда хотите скачать проект, и выполните:
 
 ```powershell
+git clone https://github.com/kqban/buildvault.git
+cd buildvault
 docker compose up -d --build
 ```
 
 Откройте [http://localhost:51847](http://localhost:51847). При первом запуске приложение создаст таблицы в PostgreSQL. Войти можно под `admin` / `admin` или зарегистрировать нового пользователя. Создатель команды становится её администратором и может добавлять участников, проекты, сборки и файлы.
 
-Для разработки в IntelliJ IDEA нужен JDK 21: запустите базу командой `docker compose up -d --wait db`, задайте `$env:DB_URL='jdbc:postgresql://localhost:51848/builds'`, затем запустите приложение командой `.\gradlew.bat bootRun`.
+Для разработки в IntelliJ IDEA нужен JDK 21. Запустите базу и приложение из папки проекта:
+
+```powershell
+docker compose up -d --wait db
+$env:DB_URL='jdbc:postgresql://localhost:51848/builds'
+.\gradlew.bat bootRun
+```
 
 ## Проверка
 
@@ -28,4 +36,10 @@ $env:TEST_DB_PASSWORD='tracker'
 
 ## Остановка
 
-Выполните `docker compose down`. Если приложение запущено через `bootRun`, сначала остановите его сочетанием `Ctrl+C`. Данные PostgreSQL сохраняются в Docker volume, загруженные файлы — в папке `data/artifacts`.
+В папке проекта выполните:
+
+```powershell
+docker compose down
+```
+
+Если приложение запущено через `bootRun`, сначала остановите его сочетанием `Ctrl+C`. Данные PostgreSQL сохраняются в Docker volume, загруженные файлы — в папке `data/artifacts`.
