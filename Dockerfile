@@ -1,7 +1,7 @@
 FROM eclipse-temurin:21-jdk-noble AS build
 WORKDIR /workspace
 COPY . .
-RUN chmod +x ./gradlew && ./gradlew --no-daemon bootJar
+RUN sed -i 's/\r$//' ./gradlew && chmod +x ./gradlew && ./gradlew --no-daemon bootJar
 
 FROM eclipse-temurin:21-jre-noble
 WORKDIR /app
